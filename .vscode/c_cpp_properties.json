@@ -1,0 +1,23 @@
+
+{
+    "configurations": [
+        {
+            "name": "APM32F405RG",
+            "includePath": [
+                "${workspaceFolder}/**",
+                "${workspaceFolder}/Libraries/APM32F4xx_StdPeriphDriver/inc",
+                "${workspaceFolder}/Libraries/Device/Geehy/APM32F4xx/Include",
+                "${workspaceFolder}/Libraries/CMSIS/Core/Include",
+                "C:/Users/user/AppData/Local/Keil_v5/ARM/ARMCLANG/include"
+            ],
+            "defines": [
+                "APM32F405xx"
+            ],
+            "compilerPath": "",
+            "intelliSenseMode": "windows-clang-arm",
+            "cStandard": "c11",
+            "cppStandard": "c++17"
+        }
+    ],
+    "version": 4
+}

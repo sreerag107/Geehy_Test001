@@ -1,0 +1,5 @@
+/Objects/
+/Listings/
+*.uvguix.*
+/EVSE_APM32F405.code-workspace
+/Libraries/.vscode/
