@@ -5,13 +5,21 @@
 #include "evse_timebase.h"
 #include "e_meter_spi.h"
 #include "atm90e26.h"
-
+#include <stdint.h>	
+#include <stdbool.h>
 #define CP_ADC_TIMEOUT_MS 20U
 
 volatile uint16_t g_adcValue = 0;
 volatile uint32_t g_adcSampleCount = 0;
 volatile CP_State_t g_cpState = CP_STATE_UNKNOWN;
-volatile	bool g_cpAdcTimedout = true;
+volatile bool g_cpAdcTimedout = true;
+
+ uint16_t g_ugain = 0;
+
+volatile uint16_t g_debugAdjStart = 0;
+volatile uint16_t g_debugUoffset = 0;
+volatile uint16_t g_debugMMode = 0;
+volatile uint16_t g_debugSysStatus = 0;
 
 
 //
@@ -28,7 +36,7 @@ volatile bool g_meterReadOk = false;
 
 
 int main (void){
-	
+
 	if(!Evse_Time_Init()){
 		while(1){
 			//time base init failed
@@ -39,6 +47,11 @@ int main (void){
 	EVSE_GPIO_Init();//testing
 	E_Meter_SPI_Init();
 	g_meterInitOK = ATM90E26_Begin(&g_meter);
+	if (g_meterInitOK)
+	{
+    
+	}
+
 
 	
 
@@ -104,8 +117,26 @@ int main (void){
 			lastMeterReadTime = currentTime;
 			if (g_meterInitOK)
 			{
+				g_meter.consecutiveMeasurementFailure = 0;
 				g_meterReadOk = ATM90E26_ReadMeasurement(&g_meter);
+				E_Meter_SPI_ReadRegister(0x31, &g_ugain); // Handle read error if necessary
+				E_Meter_SPI_ReadRegister(0x30, (uint16_t *)&g_debugAdjStart);
+    			E_Meter_SPI_ReadRegister(0x34, (uint16_t *)&g_debugUoffset);
+    			E_Meter_SPI_ReadRegister(0x2B, (uint16_t *)&g_debugMMode);
+    			E_Meter_SPI_ReadRegister(0x01, (uint16_t *)&g_debugSysStatus);
 			}
+			if (g_meterReadOk)
+			{
+				g_meter.consecutiveMeasurementFailure = 0;
+			}
+			else
+			{
+				if (g_meter.consecutiveMeasurementFailure < UINT32_MAX)
+				{
+					g_meter.consecutiveMeasurementFailure++;
+				}
+			}
+
 		}
 	}
 

@@ -340,7 +340,7 @@
               <MiscControls></MiscControls>
               <Define>APM32F405xx</Define>
               <Undefine></Undefine>
-              <IncludePath>Libraries\APM32F4xx_StdPeriphDriver\inc</IncludePath>
+              <IncludePath>..\APM32F4xx_SDK_V1.5.3\APM32F4xx_SDK_V1.5.3\Libraries\APM32F4xx_StdPeriphDriver\inc</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -499,7 +499,7 @@
                   <MiscControls></MiscControls>
                   <Define></Define>
                   <Undefine></Undefine>
-                  <IncludePath>Libraries\APM32F4xx_StdPeriphDriver\inc</IncludePath>
+                  <IncludePath>..\APM32F4xx_SDK_V1.5.3\APM32F4xx_SDK_V1.5.3\Libraries\APM32F4xx_StdPeriphDriver\inc</IncludePath>
                 </VariousControls>
               </Cads>
               <Aads>
@@ -526,32 +526,32 @@
             <File>
               <FileName>apm32f4xx_gpio.c</FileName>
               <FileType>1</FileType>
-              <FilePath>Libraries\APM32F4xx_StdPeriphDriver\src\apm32f4xx_gpio.c</FilePath>
+              <FilePath>..\APM32F4xx_SDK_V1.5.3\APM32F4xx_SDK_V1.5.3\Libraries\APM32F4xx_StdPeriphDriver\src\apm32f4xx_gpio.c</FilePath>
             </File>
             <File>
               <FileName>apm32f4xx_rcm.c</FileName>
               <FileType>1</FileType>
-              <FilePath>Libraries\APM32F4xx_StdPeriphDriver\src\apm32f4xx_rcm.c</FilePath>
+              <FilePath>..\APM32F4xx_SDK_V1.5.3\APM32F4xx_SDK_V1.5.3\Libraries\APM32F4xx_StdPeriphDriver\src\apm32f4xx_rcm.c</FilePath>
             </File>
             <File>
               <FileName>apm32f4xx_tmr.c</FileName>
               <FileType>1</FileType>
-              <FilePath>Libraries\APM32F4xx_StdPeriphDriver\src\apm32f4xx_tmr.c</FilePath>
+              <FilePath>..\APM32F4xx_SDK_V1.5.3\APM32F4xx_SDK_V1.5.3\Libraries\APM32F4xx_StdPeriphDriver\src\apm32f4xx_tmr.c</FilePath>
             </File>
             <File>
               <FileName>apm32f4xx_adc.c</FileName>
               <FileType>1</FileType>
-              <FilePath>Libraries\APM32F4xx_StdPeriphDriver\src\apm32f4xx_adc.c</FilePath>
+              <FilePath>..\APM32F4xx_SDK_V1.5.3\APM32F4xx_SDK_V1.5.3\Libraries\APM32F4xx_StdPeriphDriver\src\apm32f4xx_adc.c</FilePath>
             </File>
             <File>
               <FileName>apm32f4xx_misc.c</FileName>
               <FileType>1</FileType>
-              <FilePath>Libraries\APM32F4xx_StdPeriphDriver\src\apm32f4xx_misc.c</FilePath>
+              <FilePath>..\APM32F4xx_SDK_V1.5.3\APM32F4xx_SDK_V1.5.3\Libraries\APM32F4xx_StdPeriphDriver\src\apm32f4xx_misc.c</FilePath>
             </File>
             <File>
               <FileName>apm32f4xx_spi.c</FileName>
               <FileType>1</FileType>
-              <FilePath>Libraries\APM32F4xx_StdPeriphDriver\src\apm32f4xx_spi.c</FilePath>
+              <FilePath>..\APM32F4xx_SDK_V1.5.3\APM32F4xx_SDK_V1.5.3\Libraries\APM32F4xx_StdPeriphDriver\src\apm32f4xx_spi.c</FilePath>
             </File>
           </Files>
         </Group>

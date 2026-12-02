@@ -40,7 +40,7 @@
 /* Calibration values from ESP32 driver */
 #define ATM90E26_CAL_START_CMD  0x5678U
 #define ATM90E26_MMODE_VALUE    0x9422U
-#define ATM90E26_PLCONST_VALUE  1429876UL
+#define ATM90E26_PLCONST_VALUE  2138132UL
 #define ATM90E26_LGAIN_VALUE   7481U
 #define ATM90E26_PSTART_VALUE   0x08BDU
 #define ATM90E26_PNOL_VALUE     0x0000U
@@ -69,8 +69,8 @@
 
 /* Measurement Calibration Values */
 #define ATM90E26_ADJ_START_CMD   0x5678U
-#define ATM90E26_UGAIN_VALUE     26400U
-#define ATM90E26_IGAIN_L_VALUE   31251U
+#define ATM90E26_UGAIN_VALUE     18397U
+#define ATM90E26_IGAIN_L_VALUE   36414U //19098 31982
 #define ATM90E26_IGAIN_N_VALUE   0x7530U
 
 #define ATM90E26_CAL_FINISH_CMD   0x8765U
@@ -90,6 +90,12 @@
 #define ATM90E26_REG_APENERGY   0x40U
 #define ATM90E26_PULSE_CONSTANT 3200.0f
 
+// MMODE Register check value
+#define ATM90E26_ENSTATUS    0x46U
+volatile uint16_t g_meterEnStatus=0;
+volatile bool g_meterEnStatusReadOk = false;
+volatile uint16_t g_meterRawEnergy = 0;
+volatile uint32_t g_meterTotalEnergyCounts = 0;
 static bool ATM90E26_ReadRegisterChecked(uint8_t address, uint16_t *value);
 
 bool ATM90E26_Begin(ATM90E26_t *meter){
@@ -484,7 +490,7 @@ bool ATM90E26_ReadPowerFactor(ATM90E26_t *meter){
     }
 
     if (rawPowerFactor & 0x8000){
-        meter->data.powerFactor = -((float)(rawPowerFactor & 0x7FFF));
+        meter->data.powerFactor = -((float)(rawPowerFactor & 0x7FFF))*0.001f;
     }
     else{
 
@@ -510,7 +516,7 @@ bool ATM90E26_ReadEnergy(ATM90E26_t *meter)
     }
 
     // Read forward active energy
-    if (!E_Meter_SPI_ReadRegister(
+    if (!ATM90E26_ReadRegisterChecked(
             ATM90E26_REG_APENERGY,
             &rawEnergy))
     {
@@ -519,15 +525,9 @@ bool ATM90E26_ReadEnergy(ATM90E26_t *meter)
         return false;
     }
 
-    // All-high SPI data is suspicious at our
-    // intended short polling interval
-    if (rawEnergy == 0xFFFFU)
-    {
-        meter->energyAccountingFault = true;
-        meter->state = METER_READ_ERROR;
-        return false;
-    }
     // Convert accumulated pulses to kWh
+    g_meterRawEnergy = rawEnergy;
+    g_meterTotalEnergyCounts += rawEnergy;
     float newEnergyKWh =
         (float)rawEnergy /
         (ATM90E26_PULSE_CONSTANT * 10.0f);
@@ -544,11 +544,18 @@ bool ATM90E26_ReadMeasurement(ATM90E26_t *meter)
     {
         return false;
     }
+    g_meterEnStatusReadOk = false;
     
     meter->data.valid = false;
 
-    if (!meter->initFlag || meter->energyAccountingFault)
+    if (!meter->initFlag)
     {
+        meter->state = METER_NOT_INITIALIZED;
+        return false;
+    }
+    if (meter->energyAccountingFault)
+    {
+        meter->state = METER_READ_ERROR;
         return false;
     }
     if (!ATM90E26_CheckCommunication(meter))
@@ -584,6 +591,14 @@ bool ATM90E26_ReadMeasurement(ATM90E26_t *meter)
     if (!ATM90E26_ReadEnergy(meter))
     {
         return false;
+    }
+    uint16_t enStatus = 0;
+
+    if (ATM90E26_ReadRegisterChecked(
+        ATM90E26_ENSTATUS, &enStatus))
+    {
+    g_meterEnStatus = enStatus;
+    g_meterEnStatusReadOk = true;
     }
     meter->data.valid = true;
     meter->state = METER_OK;
